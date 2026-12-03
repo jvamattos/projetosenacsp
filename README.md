@@ -1,138 +1,147 @@
-🚀 ESCOLHA SEU FUTURO
-Suas escolhas hoje, seu futuro amanhã.
+# Escolha seu Futuro
 
-O Escolha seu Futuro é um projeto acadêmico desenvolvido no Senac São Paulo que apresenta uma experiência interativa de simulação de carreira. A plataforma permite que o usuário explore diferentes caminhos profissionais, tome decisões ao longo da vida e visualize como essas escolhas podem influenciar seu futuro.
+**O primeiro desemprego global causado por máquinas pode acontecer?**
 
-O projeto aborda temas como mercado de trabalho, educação, planejamento profissional, Inteligência Artificial e automação, incentivando uma reflexão sobre as transformações do mundo profissional.
+Um jogo de decisões para navegador, feito como projeto acadêmico no Senac São Paulo. Você atravessa os anos de 2026 a 2045 tomando decisões sobre automação e inteligência artificial, cada hora num papel diferente: empresa, governo, sindicato, escola e uma pessoa comum tentando se virar no meio disso. No final aparece o futuro que essas escolhas construíram.
 
-🌐 Acesse o projeto: https://jvamattos.github.io/projetosenacsp/
+Acesse: https://jvamattos.github.io/projetosenacsp/
 
-🎯 1. Objetivo do projeto
+## A ideia
 
-O principal objetivo é proporcionar uma experiência interativa na qual o usuário possa compreender como suas decisões podem influenciar sua trajetória profissional e pessoal.
+A gente não quis fazer um jogo de "robôs roubando empregos". A pergunta do trabalho não tem resposta pronta, e o que define a resposta são decisões de gente: uma diretora que decide se troca a equipe por IA, um governo que decide se gasta com requalificação, um sindicato que decide se faz greve ou negocia.
 
-A simulação começa aos 18 anos e acompanha o desenvolvimento da carreira até os 40 anos, apresentando oportunidades, desafios e acontecimentos que podem modificar o percurso escolhido.
+Então o jogo não responde a pergunta por você. Ele mostra como chegar a respostas diferentes. Com as mesmas máquinas, dá para terminar num país com desemprego em massa ou num país onde o trabalho foi dividido melhor.
 
-Além disso, o projeto busca estimular reflexões sobre:
+O jogo simula um país parecido com o Brasil porque não existe uma decisão global. Um desemprego mundial causado por máquinas seria a soma de decisões como essas, tomadas em vários países ao mesmo tempo.
 
-A importância da educação e da qualificação profissional.
-As diferentes possibilidades de ingresso no mercado de trabalho.
-O planejamento financeiro e profissional.
-O impacto da Inteligência Artificial nas profissões.
-A automação e as transformações tecnológicas.
-A importância da adaptação e do aprendizado contínuo.
+## Como funciona
 
-💡 2. Qual é a ideia central?
+1. Você escolhe uma personagem: atendente de call center, motorista de caminhão, desenvolvedora júnior, operador de máquinas, técnica de enfermagem ou alguém que acabou o ensino médio. Cada uma tem um nível diferente de exposição à automação.
+2. Em cada capítulo você está num papel: empresa, governo, trabalhadores, educação, sociedade ou você mesmo.
+3. Depois de cada escolha o jogo mostra o que aconteceu, quem ganhou, quem perdeu, o que mudou na sua vida e um selo dizendo se aquilo já acontece de verdade, se é plausível ou se é especulação, com as fontes.
+4. Entre os capítulos o tempo passa. O jogo mostra um relatório do período: quanto a tecnologia avançou, quantas pessoas perderam tarefas, quantas foram reabsorvidas e quais decisões antigas deram resultado agora.
+5. Acontecimentos inesperados são sorteados conforme a situação do país (crise mundial, protestos, uma nova geração de IA, falta de cuidadores...).
+6. Em 2045 aparece um dos oito finais, com a resposta que aquele futuro dá para a pergunta central, as decisões que mais pesaram e a comparação com o que já se sabe hoje.
 
-O mercado de trabalho está em constante transformação. Novas tecnologias, especialmente a Inteligência Artificial, estão modificando profissões, criando oportunidades e trazendo novos desafios.
+Uma partida leva de 10 a 15 minutos. Cada partida sorteia acontecimentos diferentes, então vale jogar de novo com outra personagem ou outro caminho.
 
-Diante desse cenário, surgiu a proposta de desenvolver uma plataforma que permita ao usuário experimentar diferentes possibilidades de carreira e observar como suas decisões podem influenciar seus resultados.
+## Indicadores
 
-A ideia central é demonstrar que cada escolha pode gerar consequências diferentes e que o futuro profissional é construído ao longo do tempo.
+| Indicador | O que representa |
+|---|---|
+| Desemprego | Parte da força de trabalho sem emprego. Começa em 5,6%, a média do Brasil em 2025 (IBGE) |
+| Automação | Quanto do trabalho já é feito por máquinas e IA. Não é bom nem ruim por si só |
+| Produtividade | Quanto a economia produz por pessoa |
+| Desigualdade | Distância entre quem ganha mais e quem ganha menos |
+| Coesão social | Confiança nas pessoas e nas instituições |
+| Contas públicas | Folga do governo para gastar com programas sociais |
+| Qualificação | Capacidade dos trabalhadores de aprender funções novas |
 
-Pergunta principal do projeto:
+A personagem tem os próprios indicadores: renda, segurança no emprego, qualificação e bem-estar.
 
-Como as escolhas que fazemos hoje podem influenciar nosso futuro profissional em um mundo cada vez mais tecnológico?
+Os números são uma simplificação feita para o jogo funcionar. A lógica por trás deles vem de estudos reais (veja abaixo), mas eles não são previsão.
 
-⚙️ 3. Como funciona?
+## De onde vêm as informações
 
-O usuário inicia sua trajetória aos 18 anos e passa por diferentes etapas da vida profissional até chegar aos 40 anos.
+Todas as 51 opções do jogo foram conferidas com casos e pesquisas reais. Resultado: 32 já acontecem hoje, 16 são plausíveis e 3 são especulação. A lista completa, com o motivo de cada selo, está em [docs/VALIDACAO.md](docs/VALIDACAO.md), e as referências em [docs/FONTES.md](docs/FONTES.md).
 
-Durante esse percurso, pode escolher caminhos, enfrentar situações e tomar decisões que influenciam os indicadores da simulação.
+Algumas das principais fontes:
 
-Etapas da experiência
-Escolha de trajetória: o usuário escolhe entre diferentes caminhos, como faculdade, curso técnico, entrada direta no mercado de trabalho, empreendedorismo ou área criativa.
-Escolha profissional: seleciona uma profissão ou área de atuação de acordo com o caminho escolhido.
-Tomada de decisões: enfrenta situações e oportunidades que exigem escolhas ao longo da carreira.
-Acontecimentos inesperados: encontra desafios como crises financeiras, mudanças nas empresas, oportunidades e avanços tecnológicos.
-Evolução profissional: acompanha as mudanças nos indicadores de sua trajetória.
-Resultado final: visualiza os resultados alcançados e as consequências das decisões tomadas durante a simulação.
+- FMI (2024): cerca de 40% do emprego mundial está exposto à IA.
+- OIT (2025): um em cada quatro trabalhadores está em ocupação exposta à IA generativa; a maioria dos empregos deve mudar, não sumir.
+- IBRE/FGV (2026): quase 30 milhões de brasileiros em ocupações expostas, com primeiros efeitos em jovens.
+- Brynjolfsson, Li e Raymond (2025): assistente de IA aumentou em 14% a produtividade de atendentes, 34% entre novatos.
+- Acemoglu e Restrepo (2020): robôs industriais reduziram emprego e salários nos EUA, principalmente em algumas regiões.
+- Autor et al. (2024): cerca de 6 em cada 10 empregos de 2018 nos EUA não existiam em 1940.
+- Casos reais: Klarna, Air Canada, caminhões autônomos da Vale e da Aurora, greve dos roteiristas de Hollywood, renda básica de Maricá, experimento finlandês, piloto da semana de 4 dias no Reino Unido, PEC do fim da escala 6x1.
 
-🧩 4. Principais funcionalidades
+## Funcionalidades
 
-A plataforma apresenta diferentes funcionalidades que tornam a experiência dinâmica e interativa.
+- 10 capítulos de decisão e 8 acontecimentos sorteados, com consequências imediatas e atrasadas
+- 6 personagens e 8 finais, com contador de finais descobertos
+- Selo de realidade com fontes em cada escolha
+- Painel do país e da personagem, relatório de cada período e gráficos da evolução
+- Cidade ao fundo que muda com o estado do país: apaga com o desemprego e fica avermelhada quando a coesão cai
+- Página "Sobre o projeto" com metodologia, todas as escolhas, fontes e arquitetura
+- Botão voltar, atalhos de teclado (1 a 4 escolhem, Enter continua, seta para a esquerda volta) e gesto de arrastar no celular
+- Partida salva automaticamente no navegador
+- Tema noite e dia, tamanho de texto para projetor, som e opção de reduzir animações
+- Funciona no celular, no computador e sem internet
 
-🎓 Escolhas educacionais: diferentes caminhos de formação e qualificação.
-💼 Carreiras profissionais: possibilidades de atuação em diferentes áreas.
-📊 Indicadores de desempenho: acompanhamento de aspectos financeiros e profissionais.
-💰 Simulação financeira: representação da evolução financeira durante a trajetória.
-🎲 Eventos e acontecimentos: situações inesperadas que podem alterar o percurso.
-🤖 Impacto da Inteligência Artificial: representação dos riscos de automação e da importância da adaptação tecnológica.
-📈 Evolução profissional: acompanhamento do desenvolvimento da carreira.
-🕒 Linha do tempo: visualização dos acontecimentos e decisões ao longo da jornada.
-🏆 Resultado personalizado: apresentação do cenário alcançado ao final da simulação.
-📊 5. Indicadores da simulação
+## Arquitetura
 
-As decisões tomadas pelo usuário podem modificar diferentes indicadores utilizados para representar sua evolução.
+```
+index.html          estrutura da página
+css/                tokens (cores e fontes), base e componentes
+js/data/            conteúdo: fontes, personagens, capítulos, eventos, finais
+js/engine/          motor da simulação, sem nada de tela
+js/ui/              salvar, sons e montagem das telas
+js/app.js           navegação e botões
+assets/             imagens e fontes
+tools/              scripts de teste e de documentação (Node)
+docs/               arquitetura, validação e fontes
+```
 
-Entre eles:
+Os dados ficam separados do motor, e o motor fica separado da interface. Isso permite testar a simulação sem navegador e mudar o visual sem quebrar a lógica. Detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
-Indicador	O que representa
-Salário	Evolução da remuneração
-Estabilidade financeira	Condição financeira na simulação
-Experiência	Desenvolvimento profissional
-Qualificação	Formação e conhecimentos adquiridos
-Satisfação profissional	Satisfação com a trajetória
-Oportunidades	Possibilidades de crescimento
-Adaptação tecnológica	Capacidade de acompanhar mudanças
-Automação	Exposição da profissão aos impactos da automação
+Tecnologias: HTML5, CSS3 e JavaScript puro. Nenhuma biblioteca externa.
 
-Os resultados são educativos e representam as regras e condições programadas na simulação, não previsões garantidas sobre o futuro profissional.
+## Como rodar no computador
 
-🤖 6. Inteligência Artificial e o futuro do trabalho
+Não precisa instalar nada. Baixe o repositório e abra o `index.html` no navegador.
 
-Um dos principais temas abordados pelo projeto é a transformação do mercado de trabalho causada pela Inteligência Artificial e pela automação.
+Se preferir um servidor local (fica igual ao GitHub Pages):
 
-A plataforma procura demonstrar que:
+```
+python -m http.server 8000
+```
 
-Algumas atividades podem ser automatizadas.
-Profissões podem passar por mudanças significativas.
-Novas oportunidades podem surgir com o avanço tecnológico.
-A qualificação profissional se torna cada vez mais importante.
-A capacidade de adaptação pode influenciar o desenvolvimento de uma carreira.
+e acesse `http://localhost:8000`.
 
-O objetivo não é apresentar a tecnologia apenas como uma ameaça, mas também mostrar as oportunidades que podem surgir para profissionais preparados para acompanhar essas mudanças.
+## Como publicar no GitHub Pages
 
-🛠️ 7. Tecnologias utilizadas
+1. Envie os arquivos para a branch `main` do repositório (pelo site do GitHub, em "Add file > Upload files", ou com `git add .`, `git commit` e `git push`). Apague o `index.html` antigo se ele ainda estiver lá: ele foi substituído pelo novo.
+2. No repositório, vá em **Settings > Pages**.
+3. Em "Build and deployment", escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
+4. Espere um ou dois minutos e abra https://jvamattos.github.io/projetosenacsp/.
 
-O projeto foi desenvolvido utilizando tecnologias voltadas à construção de páginas web e funcionalidades interativas.
+## Como testar a versão publicada
 
-Tecnologia	Aplicação
-HTML5	Estruturação do conteúdo
-CSS3	Estilização e identidade visual
-JavaScript	Lógica de programação e interatividade
-GitHub	Armazenamento e gerenciamento do código
-GitHub Pages	Hospedagem e publicação do site
+- Abra o link em aba anônima (para não pegar cache nem partida salva antiga).
+- Jogue uma partida até o final e confira se as imagens da cidade e as fontes carregaram.
+- Abra o console do navegador (F12) e veja se não aparece erro em vermelho nem arquivo 404.
+- Teste no celular e no modo dia (engrenagem > Tema).
+- Se uma mudança não aparecer, force a atualização com Ctrl+Shift+R.
 
-👥 8. Integrantes do grupo
+## Testes automáticos
 
-Projeto desenvolvido em equipe por alunos do Senac São Paulo.
+Com o Node instalado:
 
-José Vitor
-Marvin
-Isabelly
-Isaac
+```
+node tools/simular.js 5000
+```
 
-🌎 9. Acesse o projeto
+Joga 5 mil partidas com escolhas aleatórias e quatro estratégias fixas, confere se toda opção tem selo, fontes válidas e textos, e mostra a distribuição dos finais.
 
-Você pode conhecer e experimentar a plataforma através do link:
+```
+node tools/gerar-validacao.js
+```
 
-👉 https://jvamattos.github.io/projetosenacsp/
+Gera de novo `docs/VALIDACAO.md` e `docs/FONTES.md` a partir dos dados do jogo.
 
-Repositório no GitHub
+## Integrantes
 
-O código-fonte e os arquivos do projeto estão disponíveis em:
+Projeto desenvolvido por alunos do Senac São Paulo:
 
-👉 https://github.com/jvamattos/projetosenacsp
+- José Vitor
+- Marvin
+- Isabelly
+- Isaac
 
-📝 10. Considerações finais
+## Créditos
 
-O Escolha seu Futuro foi desenvolvido com o propósito de unir tecnologia, educação e reflexão sobre o mercado de trabalho.
+- Fontes tipográficas: Bricolage Grotesque e Atkinson Hyperlegible, sob SIL Open Font License (licenças em `assets/fonts`).
+- Ilustrações da cidade: arte do projeto original.
+- O desenvolvimento teve apoio do Claude, assistente de IA da Anthropic, na pesquisa, revisão de fontes e programação.
 
-Por meio de uma simulação interativa, buscamos demonstrar como diferentes decisões podem influenciar uma trajetória profissional e como a evolução tecnológica pode transformar as oportunidades e os desafios encontrados ao longo da vida.
-
-O desenvolvimento do site contou com o auxílio da Inteligência Artificial Claude, da Anthropic, como ferramenta de apoio na criação, estruturação e desenvolvimento do projeto. A ferramenta foi utilizada como suporte durante o processo de construção da plataforma.
-
-Desenvolvido por alunos do Senac São Paulo.
-
-Seu futuro não é definido por uma única escolha. Ele é construído por todas as decisões que você toma ao longo do caminho. 🚀
+Seu futuro não depende de uma escolha só. E o futuro do trabalho também não.
