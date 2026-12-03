@@ -57,7 +57,9 @@
   ];
 
   /* Equivalências entre o caminho do estudante e os perfis prontos. */
-  var CAMINHO_PERFIL = { cuidado: 'enfermagem', computacao: 'dev', trabalhar: 'atendente', manutencao: 'operador-tecnico', direito: 'advogado', pedagogia: 'professor' };
+  var CAMINHO_PERFIL = { cuidado: 'enfermagem', computacao: 'dev', trabalhar: 'atendente', manutencao: 'operador-tecnico', direito: 'advogado', pedagogia: 'professor',
+    administracao: 'administrativo', contabeis: 'contador', psicologia: 'psicologo', medicina: 'medico',
+    fisioterapia: 'fisio', educacaofisica: 'edfisica' };
 
   /* ------------------------------------------------------------------ util */
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -220,6 +222,7 @@
   function pickVariant(s, variantes) {
     for (var i = 0; i < variantes.length; i++) {
       var c = variantes[i].cond;
+      if (c === 'estudando' && s.me.emFormacao) return variantes[i];
       if (c === 'todos') return variantes[i];
       if (c === 'desempregado' && !s.me.empregado) return variantes[i];
       if (c === 'empregado' && s.me.empregado) return variantes[i];
@@ -270,6 +273,7 @@
       s.me.exposicao = o.pessoa.exposicao;
       s.me.empregado = o.id === 'trabalhar';
       s.me.emFormacao = o.id !== 'trabalhar';
+      s.me.formadoEm = o.pessoa.formadoEm || 2029;
       s.me.marcos.push({ ano: sc.ano, texto: o.id === 'trabalhar' ? 'Começou a trabalhar como ' + s.me.ocupacao + '.' : 'Começou a estudar para ser ' + s.me.ocupacao + '.' });
     }
 
@@ -292,10 +296,10 @@
     if (o.exigeQualificacao) {
       if (s.me.qual >= o.exigeQualificacao) {
         mergeDeltas(deltas, apply(s, { renda: 15, seg: 18, qual: 5 }));
-        s.me.ocupacao = 'supervisor(a) de sistemas automatizados';
+        if (s.me.ocupacao.indexOf('sistemas de IA') < 0) s.me.ocupacao += ', responsável pelos sistemas de IA da sua equipe';
         s.me.exposicao = Math.max(0.15, s.me.exposicao * 0.5);
         extras.push('Você tinha a formação necessária e ficou com a vaga.');
-        s.me.marcos.push({ ano: sc.ano, texto: 'Passou a supervisionar sistemas automatizados.' });
+        s.me.marcos.push({ ano: sc.ano, texto: 'Assumiu a supervisão dos sistemas de IA da sua área.' });
       } else {
         mergeDeltas(deltas, apply(s, { seg: 2 }));
         extras.push('A vaga foi para alguém com mais formação. Sua qualificação estava abaixo do que pediam.');
@@ -452,12 +456,17 @@
 
   function personalPeriod(s, st, P, antes) {
     var me = s.me, w = s.world, out = [];
-    if (me.emFormacao) {
+    var estudando = me.emFormacao && st.ate < (me.formadoEm || 2029);
+    if (estudando) {
+      me.renda = clamp(me.renda - 1, 0, 100); me.qual = clamp(me.qual + 4, 0, 100);
+      out.push('Você continua estudando. A formatura está prevista para ' + me.formadoEm + '.');
+    } else if (me.emFormacao) {
       me.emFormacao = false; me.empregado = true; me.seg = clamp(me.seg + 25, 0, 100); me.renda = clamp(me.renda + 15, 0, 100);
       out.push('Você terminou a formação e começou a trabalhar como ' + me.ocupacao + '.');
       me.marcos.push({ ano: st.ate, texto: 'Começou a trabalhar como ' + me.ocupacao + '.' });
     }
-    if (me.empregado) {
+    if (estudando) { /* ainda na faculdade: não entra nem sai do mercado */ }
+    else if (me.empregado) {
       var perda = P * me.exposicao * 1.5 * (1 - me.qual / 160) + Math.max(0, w.des - 8) * 0.4;
       var ganho = (w.adapt - 45) * 0.06 + (s.flags.acordoColetivo && s.flags.sindicalizado ? 4 : 0);
       me.seg = clamp(me.seg + ganho - perda, 0, 100);
@@ -532,7 +541,7 @@
   ESF.Engine = {
     VERSION: VERSION, WORLD: WORLD, ME: ME, SCRIPT: SCRIPT, MODELO: MODELO,
     create: create, setProfile: setProfile, scene: scene, choose: choose, next: next, ending: ending,
-    profileById: profileById, eventById: eventById, clone: clone, fmtPct: fmtPct, round1: round1,
+    profileById: profileById, perfilKeys: perfilKeys, eventById: eventById, clone: clone, fmtPct: fmtPct, round1: round1,
     totalDecisions: function (s) { return SCRIPT.filter(function (st) { return (st.t === 'cap' || st.t === 'evento') && stepApplies(s, st); }).length; },
     decisionsDone: function (s) { return s.log.length; }
   };

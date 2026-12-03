@@ -29,14 +29,16 @@
       titulo: 'Que caminho seguir?',
       situacao: [
         'Todo mundo tem uma opinião: a tia diz que "computação dá dinheiro", um amigo já está fazendo entregas de moto, a escola técnica do bairro abriu inscrições.',
-        'Você sabe que a IA está mudando o trabalho, mas ninguém sabe dizer direito como vai estar daqui a dez anos.'
+        'Você sabe que a IA está mudando o trabalho, mas ninguém sabe dizer direito como vai estar daqui a dez anos.',
+        'São 14 caminhos possíveis, de cursos técnicos de dois anos até Medicina. Quanto mais longo o curso, mais tempo você fica sem renda, e mais preparado(a) chega.'
       ],
       opcoes: [
         {
           id: 'cuidado',
+          curto: 'Técnico em enfermagem',
           texto: 'Curso técnico em enfermagem',
           efeitos: { qual: 15, renda: -5, bem: -3 },
-          pessoa: { ocupacao: 'Técnico(a) de enfermagem', exposicao: 0.15 },
+          pessoa: { ocupacao: 'Técnico(a) de enfermagem', exposicao: 0.15, formadoEm: 2029 },
           resultado: 'Dois anos de curso e estágio em hospital. O salário inicial não é alto, mas vaga não falta: o país está envelhecendo e alguém precisa cuidar das pessoas.',
           ganham: ['Você, em segurança no emprego', 'Hospitais e clínicas com falta de pessoal'],
           perdem: ['Sua renda nos primeiros anos', 'Seu tempo livre: plantões são puxados'],
@@ -48,9 +50,10 @@
         },
         {
           id: 'computacao',
+          curto: 'Computação',
           texto: 'Faculdade de computação',
           efeitos: { qual: 22, renda: -10, bem: -5 },
-          pessoa: { ocupacao: 'Desenvolvedor(a) de software', exposicao: 0.55 },
+          pessoa: { ocupacao: 'Desenvolvedor(a) de software', exposicao: 0.55, formadoEm: 2030 },
           resultado: 'Quatro anos de faculdade. Você aprende a programar já usando IA, o que ajuda e atrapalha: o mercado para iniciantes ficou mais difícil, mas quem entende de sistemas continua sendo procurado.',
           ganham: ['Você, no longo prazo, se continuar estudando'],
           perdem: ['Sua renda durante a faculdade', 'Sua tranquilidade: as vagas de entrada estão encolhendo'],
@@ -62,6 +65,7 @@
         },
         {
           id: 'trabalhar',
+          curto: 'Trabalhar já',
           texto: 'Começar a trabalhar já, no atendimento de uma loja',
           efeitos: { renda: 15, qual: -3, bem: 3 },
           pessoa: { ocupacao: 'Atendente de loja', exposicao: 0.65 },
@@ -78,7 +82,7 @@
           id: 'direito',
           texto: 'Faculdade de Direito',
           efeitos: { qual: 20, renda: -10, bem: -4 },
-          pessoa: { ocupacao: 'Advogado(a)', exposicao: 0.45 },
+          pessoa: { ocupacao: 'Advogado(a)', exposicao: 0.45, formadoEm: 2031 },
           resultado: 'É o terceiro curso com mais alunos no país, então a concorrência é grande. A IA já faz pesquisa de leis e rascunho de petição, justamente o trabalho que os estagiários faziam para aprender.',
           ganham: ['Você, se souber usar a IA a seu favor'],
           perdem: ['Sua renda nos anos de faculdade', 'Estágios de entrada, que estão diminuindo'],
@@ -92,7 +96,7 @@
           id: 'pedagogia',
           texto: 'Licenciatura em Pedagogia',
           efeitos: { qual: 15, renda: -5 },
-          pessoa: { ocupacao: 'Professor(a) do ensino fundamental', exposicao: 0.25 },
+          pessoa: { ocupacao: 'Professor(a) do ensino fundamental', exposicao: 0.25, formadoEm: 2030 },
           resultado: 'É o curso com mais alunos do Brasil. O salário não é dos maiores, mas ensinar criança é uma das tarefas mais difíceis de automatizar.',
           ganham: ['Você, em estabilidade', 'Escolas que precisam de professores'],
           perdem: ['Sua renda, que tende a ser modesta'],
@@ -103,10 +107,125 @@
           }
         },
         {
+          id: 'administracao',
+          texto: 'Faculdade de Administração',
+          efeitos: { qual: 18, renda: -6 },
+          pessoa: { ocupacao: 'Analista administrativo(a)', exposicao: 0.65, formadoEm: 2030 },
+          resultado: 'É o segundo curso com mais alunos do Brasil, então você vai disputar vaga com muita gente. E boa parte das tarefas de escritório que um recém-formado faz é exatamente o que a IA já faz bem: relatório, planilha, e-mail.',
+          ganham: ['Você, se for para gestão de pessoas ou negociação'],
+          perdem: ['Você, se ficar só nas tarefas de rotina'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Administração é o segundo curso com mais matrículas, e tarefas administrativas estão entre as mais expostas à IA generativa.',
+            fontes: ['inep2024', 'ilo2025']
+          }
+        },
+        {
+          id: 'contabeis',
+          texto: 'Faculdade de Ciências Contábeis',
+          efeitos: { qual: 18, renda: -6 },
+          pessoa: { ocupacao: 'Contador(a)', exposicao: 0.6, formadoEm: 2030 },
+          resultado: 'Contabilidade sempre teve vaga. O que mudou é o tipo de trabalho: a parte de preencher e conferir está sendo automatizada, e o que sobra é interpretar números e orientar clientes.',
+          ganham: ['Você, se virar consultor(a)'],
+          perdem: ['Você, se só fizer escrituração'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Em 2026, quase 60% das declarações de imposto de renda já chegaram pré-preenchidas pela Receita.',
+            fontes: ['receita2026', 'inep2024']
+          }
+        },
+        {
+          id: 'psicologia',
+          texto: 'Faculdade de Psicologia',
+          efeitos: { qual: 20, renda: -10, bem: -3 },
+          pessoa: { ocupacao: 'Psicólogo(a)', exposicao: 0.15, formadoEm: 2031 },
+          resultado: 'Cinco anos de faculdade e estágio. É uma profissão em que a máquina tem pouca chance de substituir, mas o começo de carreira costuma ser financeiramente apertado.',
+          ganham: ['Você, em estabilidade no longo prazo'],
+          perdem: ['Sua renda nos primeiros anos'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Psicologia está entre os 10 cursos com mais alunos. Atendimento clínico depende de vínculo e tem baixa exposição à automação.',
+            fontes: ['inep2024', 'ilo2025']
+          }
+        },
+        {
+          id: 'medicina',
+          curto: 'Medicina',
+          texto: 'Faculdade de Medicina (passou no vestibular!)',
+          efeitos: { qual: 25, renda: -12, bem: -8 },
+          pessoa: { ocupacao: 'Médico(a)', exposicao: 0.25, formadoEm: 2032 },
+          resultado: 'Seis anos de faculdade, muito estudo e quase nenhuma renda até a formatura. Depois, é uma das profissões mais seguras do país. A IA vai estar no seu trabalho, mas como ferramenta.',
+          ganham: ['Você, depois de formado(a)'],
+          perdem: ['Seu tempo, sua renda e seu sono durante seis anos'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Medicina está entre os 10 cursos com mais alunos. A IA ajuda em exames e prontuários, mas a responsabilidade pelo diagnóstico continua sendo do médico.',
+            fontes: ['inep2024', 'ilo2025']
+          }
+        },
+        {
+          id: 'fisioterapia',
+          texto: 'Faculdade de Fisioterapia',
+          efeitos: { qual: 18, renda: -8 },
+          pessoa: { ocupacao: 'Fisioterapeuta', exposicao: 0.1, formadoEm: 2030 },
+          resultado: 'Uma das profissões menos expostas à automação: o trabalho é com as mãos e com o paciente. Com o país envelhecendo, a procura tende a crescer.',
+          ganham: ['Você, em segurança no emprego'],
+          perdem: ['Sua renda durante a faculdade'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Fisioterapia é o 10º curso com mais alunos, e a população idosa cresce rápido no Brasil.',
+            fontes: ['inep2024', 'ibgeIdosos']
+          }
+        },
+        {
+          id: 'educacaofisica',
+          texto: 'Faculdade de Educação Física',
+          efeitos: { qual: 15, renda: -5, bem: 3 },
+          pessoa: { ocupacao: 'Profissional de educação física', exposicao: 0.1, formadoEm: 2029 },
+          resultado: 'Aplicativo de treino existe, mas não corrige postura nem motiva aluno. O desafio da área é outro: salário baixo no começo e muita gente se formando.',
+          ganham: ['Você, em estabilidade', 'Seu bem-estar'],
+          perdem: ['Sua renda no início da carreira'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'Educação Física é o 8º curso com mais alunos e é uma área de baixa exposição à IA.',
+            fontes: ['inep2024', 'ilo2025']
+          }
+        },
+        {
+          id: 'design',
+          texto: 'Faculdade de Design Gráfico',
+          efeitos: { qual: 18, renda: -8, bem: 2 },
+          pessoa: { ocupacao: 'Designer gráfico', exposicao: 0.6, formadoEm: 2030 },
+          resultado: 'Você gosta de criar, e a área é bonita. Só que os geradores de imagem ficaram muito bons, muito rápido, e os trabalhos mais simples (post, banner, logotipo barato) estão sumindo.',
+          ganham: ['Você, se usar IA como ferramenta e investir em ideia e direção de arte'],
+          perdem: ['Você, se competir em preço com a máquina'],
+          realidade: {
+            nivel: 'acontece',
+            texto: 'A OIT aponta que a capacidade da IA de gerar imagem e vídeo aumentou o potencial de automação dessas tarefas.',
+            fontes: ['ilo2025']
+          }
+        },
+        {
+          id: 'energia',
+          curto: 'Técnico em energia solar',
+          texto: 'Curso técnico em energia solar e eletrotécnica',
+          efeitos: { qual: 16, renda: -4 },
+          pessoa: { ocupacao: 'Técnico(a) em energia solar', exposicao: 0.2, formadoEm: 2029 },
+          resultado: 'Um curso curto ligado a uma área que cresce: painéis solares, redes elétricas, e os próprios data centers, que precisam de muita energia. Trabalho de campo, difícil de automatizar.',
+          ganham: ['Você, se a transição energética andar'],
+          perdem: ['Você, se o setor desacelerar'],
+          realidade: {
+            nivel: 'plausivel',
+            texto: 'A transição energética está entre as tendências que mais devem criar vagas até 2030, e a demanda de energia dos data centers vai mais que dobrar.',
+            fontes: ['wef2025', 'iea2025']
+          }
+        },
+        {
           id: 'manutencao',
+          curto: 'Técnico em mecatrônica',
           texto: 'Curso técnico em mecatrônica (manutenção de robôs e máquinas)',
           efeitos: { qual: 18, renda: -5 },
-          pessoa: { ocupacao: 'Técnico(a) em mecatrônica', exposicao: 0.25 },
+          pessoa: { ocupacao: 'Técnico(a) em mecatrônica', exposicao: 0.25, formadoEm: 2029 },
           resultado: 'Você aposta em trabalhar com as máquinas em vez de competir com elas. Quanto mais a indústria automatiza, mais gente ela precisa para instalar, ajustar e consertar.',
           ganham: ['Você, se a automação avançar', 'Indústrias que precisam de técnicos'],
           perdem: ['Sua renda durante o curso'],
@@ -269,6 +388,45 @@
       ator: 'voce',
       titulo: 'Seu trabalho mudou',
       variantes: [
+        {
+          cond: 'estudando',
+          papel: 'Você ainda está na faculdade, estudando para ser {ocupacao}.',
+          situacao: [
+            'Metade da turma usa IA para fazer trabalho, a outra metade acha que isso é trapaça. Os professores também não chegaram a um acordo.',
+            'Você precisa decidir como usar os anos que faltam até a formatura.'
+          ],
+          opcoes: [
+            {
+              id: 'estudar-ia',
+              texto: 'Aprender a usar IA como ferramenta da sua futura profissão',
+              efeitos: { qual: 14, bem: -4 },
+              escalaExposicao: { seg: 14 },
+              resultado: 'Você aprendeu a usar IA para pesquisar e revisar, sem deixar ela pensar por você. Vai chegar no mercado sabendo coisas que muita gente formada antes não sabe.',
+              ganham: ['Você, na hora de procurar emprego'],
+              perdem: ['Algumas horas de descanso'],
+              realidade: { nivel: 'acontece', texto: 'Saber trabalhar com IA está entre as habilidades que mais crescem na procura dos empregadores.', fontes: ['wef2025'] }
+            },
+            {
+              id: 'estagio',
+              texto: 'Fazer estágio desde já, mesmo atrasando um pouco o curso',
+              efeitos: { qual: 8, renda: 8, bem: -6, seg: 10 },
+              resultado: 'O estágio é justamente o tipo de vaga que a IA mais ameaça, então conseguir um agora vale ouro: você aprende o ofício na prática e já conhece gente da área.',
+              ganham: ['Você, em experiência e contatos'],
+              perdem: ['Seu tempo livre'],
+              realidade: { nivel: 'acontece', texto: 'Os primeiros efeitos da IA aparecem em vagas de entrada e em jovens, nos EUA e no Brasil.', fontes: ['canaries2025', 'duque2026'] }
+            },
+            {
+              id: 'so-estudar',
+              texto: 'Focar só nas aulas e deixar o mercado para depois da formatura',
+              efeitos: { qual: 6, bem: 5 },
+              escalaExposicaoDepois: { periodos: 1, efeitos: { seg: -14 }, texto: 'Consequência de 2029: você se formou sem experiência, num mercado com menos vagas de entrada.' },
+              resultado: 'Notas boas e mais tranquilidade. O risco é chegar na formatura sem experiência, num mercado que está cortando justamente as vagas para iniciantes.',
+              ganham: ['Seu bem-estar agora'],
+              perdem: ['Você, se sua área for muito exposta à automação'],
+              realidade: { nivel: 'plausivel', texto: 'A dificuldade de conseguir o primeiro emprego em áreas expostas à IA já aparece nos dados, mas varia muito por profissão.', fontes: ['canaries2025'] }
+            }
+          ]
+        },
         {
           cond: 'todos',
           papel: 'Você é {ocupacao}.',

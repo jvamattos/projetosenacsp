@@ -127,6 +127,7 @@
       '<h1 tabindex="-1" style="font-size:var(--t-3xl)">Quem é você em 2026?</h1>' +
       '<p class="role" style="max-width:40rem">Essa pessoa vai atravessar os próximos 19 anos com você. Além das profissões mais ligadas à automação, estão aqui as dos 10 cursos com mais alunos no Brasil (Censo da Educação Superior 2024). O nível de exposição é uma estimativa baseada nos estudos citados.</p>' +
       '<div class="profiles">' + ESF.PROFILES.map(function (p) {
+        if (p.escolheCaminho) return featuredProfile(p);
         var nivel = p.exposicao >= 0.6 ? 'alta' : p.exposicao >= 0.35 ? 'média' : 'baixa';
         if (p.escolheCaminho) nivel = 'depende do seu caminho';
         return '<button class="profile" data-act="perfil" data-id="' + p.id + '">' +
@@ -137,6 +138,18 @@
           (p.escolheCaminho ? '' : '<div class="expo-bar" aria-hidden="true"><i style="width:' + Math.round(p.exposicao * 100) + '%"></i></div>') + '</div>' +
           '</button>';
       }).join('') + '</div></section>';
+  }
+
+  /* O recém-formado fica por último e em destaque: é a personagem mais personalizável. */
+  function featuredProfile(p) {
+    var cursos = ESF.CHAPTERS.caminho.opcoes.map(function (o) { return o.curto || o.texto.replace(/ \(.*\)$/, '').replace(/^(Faculdade de |Curso técnico em |Licenciatura em )/, ''); });
+    return '<button class="profile featured" data-act="perfil" data-id="' + p.id + '">' +
+      '<div class="featured-text"><span class="badge">Mais personalizável</span>' +
+      '<h3>' + esc(p.nome) + '</h3><span class="age">' + p.idade + ' anos</span>' +
+      '<p>' + esc(p.resumo) + ' Você escolhe o curso, e cada um muda quanto tempo você fica estudando, quanto ganha no começo e quanto a automação ameaça sua profissão.</p></div>' +
+      '<div class="featured-courses"><span class="note">' + cursos.length + ' caminhos para escolher</span><ul>' +
+      cursos.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' +
+      '</button>';
   }
 
   /* --------------------------------------------------------------- decisão */
@@ -151,7 +164,7 @@
     if (sc.entrada && Object.keys(sc.entrada).length) {
       html += '<div class="entrada"><b>Antes de você decidir, a crise já fez estrago:</b>' + deltaChips(sc.entrada) + '</div>';
     }
-    html += '<ul class="options" aria-label="Opções">' + sc.opcoes.map(function (o, i) {
+    html += '<ul class="options' + (sc.opcoes.length > 6 ? ' many' : '') + '" aria-label="Opções">' + sc.opcoes.map(function (o, i) {
       var cls = chosen ? (o.id === chosen ? ' is-chosen' : ' is-other') : '';
       return '<li><button class="option' + cls + '" data-act="escolher" data-id="' + esc(o.id) + '"' + (chosen ? ' disabled' : '') +
         (i < 9 ? ' aria-keyshortcuts="' + (i + 1) + '"' : '') + '>' + esc(o.texto) + '</button></li>';

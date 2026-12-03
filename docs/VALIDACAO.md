@@ -59,6 +59,78 @@ _Você tem 18 anos e acabou o ensino médio._
 - **Ganham:** Você, em estabilidade; Escolas que precisam de professores
 - **Perdem:** Sua renda, que tende a ser modesta
 
+### Faculdade de Administração
+
+- **Selo:** Já acontece
+- **Por quê:** Administração é o segundo curso com mais matrículas, e tarefas administrativas estão entre as mais expostas à IA generativa.
+- **Fontes:** Censo da Educação Superior 2024 (Inep); OIT (2025)
+- **Efeito imediato no jogo:** qualificação (você) +18, renda (você) -6
+- **Ganham:** Você, se for para gestão de pessoas ou negociação
+- **Perdem:** Você, se ficar só nas tarefas de rotina
+
+### Faculdade de Ciências Contábeis
+
+- **Selo:** Já acontece
+- **Por quê:** Em 2026, quase 60% das declarações de imposto de renda já chegaram pré-preenchidas pela Receita.
+- **Fontes:** Receita Federal, IRPF 2026; Censo da Educação Superior 2024 (Inep)
+- **Efeito imediato no jogo:** qualificação (você) +18, renda (você) -6
+- **Ganham:** Você, se virar consultor(a)
+- **Perdem:** Você, se só fizer escrituração
+
+### Faculdade de Psicologia
+
+- **Selo:** Já acontece
+- **Por quê:** Psicologia está entre os 10 cursos com mais alunos. Atendimento clínico depende de vínculo e tem baixa exposição à automação.
+- **Fontes:** Censo da Educação Superior 2024 (Inep); OIT (2025)
+- **Efeito imediato no jogo:** qualificação (você) +20, renda (você) -10, bem-estar (você) -3
+- **Ganham:** Você, em estabilidade no longo prazo
+- **Perdem:** Sua renda nos primeiros anos
+
+### Faculdade de Medicina (passou no vestibular!)
+
+- **Selo:** Já acontece
+- **Por quê:** Medicina está entre os 10 cursos com mais alunos. A IA ajuda em exames e prontuários, mas a responsabilidade pelo diagnóstico continua sendo do médico.
+- **Fontes:** Censo da Educação Superior 2024 (Inep); OIT (2025)
+- **Efeito imediato no jogo:** qualificação (você) +25, renda (você) -12, bem-estar (você) -8
+- **Ganham:** Você, depois de formado(a)
+- **Perdem:** Seu tempo, sua renda e seu sono durante seis anos
+
+### Faculdade de Fisioterapia
+
+- **Selo:** Já acontece
+- **Por quê:** Fisioterapia é o 10º curso com mais alunos, e a população idosa cresce rápido no Brasil.
+- **Fontes:** Censo da Educação Superior 2024 (Inep); Projeções do IBGE (2024)
+- **Efeito imediato no jogo:** qualificação (você) +18, renda (você) -8
+- **Ganham:** Você, em segurança no emprego
+- **Perdem:** Sua renda durante a faculdade
+
+### Faculdade de Educação Física
+
+- **Selo:** Já acontece
+- **Por quê:** Educação Física é o 8º curso com mais alunos e é uma área de baixa exposição à IA.
+- **Fontes:** Censo da Educação Superior 2024 (Inep); OIT (2025)
+- **Efeito imediato no jogo:** qualificação (você) +15, renda (você) -5, bem-estar (você) +3
+- **Ganham:** Você, em estabilidade; Seu bem-estar
+- **Perdem:** Sua renda no início da carreira
+
+### Faculdade de Design Gráfico
+
+- **Selo:** Já acontece
+- **Por quê:** A OIT aponta que a capacidade da IA de gerar imagem e vídeo aumentou o potencial de automação dessas tarefas.
+- **Fontes:** OIT (2025)
+- **Efeito imediato no jogo:** qualificação (você) +18, renda (você) -8, bem-estar (você) +2
+- **Ganham:** Você, se usar IA como ferramenta e investir em ideia e direção de arte
+- **Perdem:** Você, se competir em preço com a máquina
+
+### Curso técnico em energia solar e eletrotécnica
+
+- **Selo:** Plausível
+- **Por quê:** A transição energética está entre as tendências que mais devem criar vagas até 2030, e a demanda de energia dos data centers vai mais que dobrar.
+- **Fontes:** Fórum Econômico Mundial (2025); Agência Internacional de Energia (2025)
+- **Efeito imediato no jogo:** qualificação (você) +16, renda (você) -4
+- **Ganham:** Você, se a transição energética andar
+- **Perdem:** Você, se o setor desacelerar
+
 ### Curso técnico em mecatrônica (manutenção de robôs e máquinas)
 
 - **Selo:** Plausível
@@ -136,6 +208,33 @@ _Você faz parte da equipe do Ministério do Trabalho._
 - **Perdem:** Trabalhadores demitidos, principalmente os mais velhos; Regiões dependentes das funções automatizadas
 
 ## 2029 · Você: Seu trabalho mudou
+
+### Aprender a usar IA como ferramenta da sua futura profissão
+
+- **Selo:** Já acontece
+- **Por quê:** Saber trabalhar com IA está entre as habilidades que mais crescem na procura dos empregadores.
+- **Fontes:** Fórum Econômico Mundial (2025)
+- **Efeito imediato no jogo:** qualificação (você) +14, bem-estar (você) -4
+- **Ganham:** Você, na hora de procurar emprego
+- **Perdem:** Algumas horas de descanso
+
+### Fazer estágio desde já, mesmo atrasando um pouco o curso
+
+- **Selo:** Já acontece
+- **Por quê:** Os primeiros efeitos da IA aparecem em vagas de entrada e em jovens, nos EUA e no Brasil.
+- **Fontes:** Stanford Digital Economy Lab (2025); Duque, IBRE/FGV (2026)
+- **Efeito imediato no jogo:** qualificação (você) +8, renda (você) +8, bem-estar (você) -6, segurança (você) +10
+- **Ganham:** Você, em experiência e contatos
+- **Perdem:** Seu tempo livre
+
+### Focar só nas aulas e deixar o mercado para depois da formatura
+
+- **Selo:** Plausível
+- **Por quê:** A dificuldade de conseguir o primeiro emprego em áreas expostas à IA já aparece nos dados, mas varia muito por profissão.
+- **Fontes:** Stanford Digital Economy Lab (2025)
+- **Efeito imediato no jogo:** qualificação (você) +6, bem-estar (você) +5
+- **Ganham:** Seu bem-estar agora
+- **Perdem:** Você, se sua área for muito exposta à automação
 
 ### Aprender a usar as novas ferramentas no seu próprio trabalho
 
@@ -595,6 +694,6 @@ _Você é sócio(a) de um escritório que faz contabilidade e serviços jurídic
 
 | Selo | Opções |
 |---|---|
-| Já acontece | 36 |
-| Plausível | 16 |
+| Já acontece | 45 |
+| Plausível | 18 |
 | Especulação | 3 |

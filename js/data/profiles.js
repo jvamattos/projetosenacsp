@@ -67,18 +67,6 @@
       inicial: { renda: 40, seg: 75, qual: 50, bem: 45 }
     },
     {
-      id: 'estudante',
-      area: 'Ainda vai escolher',
-      nome: 'Recém-formado no ensino médio',
-      idade: 18,
-      resumo: 'Acabou o ensino médio em 2025 e ainda não decidiu o que vai fazer.',
-      exposicao: 0.5,
-      escolheCaminho: true,
-      porque: 'O risco depende do caminho que você escolher agora. É a única personagem que decide a própria profissão.',
-      fontes: ['fgv2026'],
-      inicial: { renda: 15, seg: 30, qual: 35, bem: 65 }
-    },
-    {
       id: 'professor',
       nome: 'Professora do ensino fundamental',
       idade: 33,
@@ -165,6 +153,18 @@
       porque: 'Trabalho com as mãos e contato direto com o paciente tem baixíssima exposição à IA. E o envelhecimento da população aumenta a procura.',
       fontes: ['ilo2025', 'ibgeIdosos'],
       inicial: { renda: 42, seg: 65, qual: 55, bem: 55 }
+    },
+    {
+      id: 'estudante',
+      area: 'Ainda vai escolher',
+      nome: 'Recém-formado no ensino médio',
+      idade: 18,
+      resumo: 'Acabou o ensino médio em 2025 e ainda não decidiu o que vai fazer.',
+      exposicao: 0.5,
+      escolheCaminho: true,
+      porque: 'O risco depende do caminho que você escolher agora. É a única personagem que decide a própria profissão, entre 14 cursos técnicos e faculdades.',
+      fontes: ['fgv2026'],
+      inicial: { renda: 15, seg: 30, qual: 35, bem: 65 }
     }
   ];
 })(window.ESF = window.ESF || {});
