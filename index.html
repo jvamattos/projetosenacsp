@@ -12,9 +12,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=5">
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=5">
 </head>
 <body class="is-title">
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -33,16 +33,18 @@
 
   <dialog id="config" class="settings" aria-label="Configurações"></dialog>
 
-  <!-- Ordem importa: primeiro os dados, depois o motor, depois a interface. -->
-  <script src="js/data/sources.js" defer></script>
-  <script src="js/data/profiles.js" defer></script>
-  <script src="js/data/chapters.js" defer></script>
-  <script src="js/data/events.js" defer></script>
-  <script src="js/data/endings.js" defer></script>
-  <script src="js/engine/engine.js" defer></script>
-  <script src="js/ui/storage.js" defer></script>
-  <script src="js/ui/audio.js" defer></script>
-  <script src="js/ui/views.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <!-- Ordem importa: primeiro os dados, depois o motor, depois a interface.
+       O "?v=5" força o navegador a baixar a versão nova depois de cada atualização:
+       quando mudar algum CSS ou JS, troque o número em todas as linhas. -->
+  <script src="js/data/sources.js?v=5" defer></script>
+  <script src="js/data/profiles.js?v=5" defer></script>
+  <script src="js/data/chapters.js?v=5" defer></script>
+  <script src="js/data/events.js?v=5" defer></script>
+  <script src="js/data/endings.js?v=5" defer></script>
+  <script src="js/engine/engine.js?v=5" defer></script>
+  <script src="js/ui/storage.js?v=5" defer></script>
+  <script src="js/ui/audio.js?v=5" defer></script>
+  <script src="js/ui/views.js?v=5" defer></script>
+  <script src="js/app.js?v=5" defer></script>
 </body>
 </html>
