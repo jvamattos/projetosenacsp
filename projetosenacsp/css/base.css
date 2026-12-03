@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Base: reset, tipografia, fundo da cidade e estrutura da página.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: var(--base);
+  background: var(--sky);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text);
+  font-family: var(--f-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0 0 0.8em; text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--lamp); color: var(--lamp-ink); padding: 0.6rem 1rem; border-radius: var(--radius-s);
+}
+.skip:focus { top: 1rem; }
+
+/* --------------------------------------------------------------------------
+   A cidade ao fundo. As variáveis --city-* mudam conforme o estado do país:
+   com mais desemprego ela apaga; com menos coesão ela fica avermelhada.
+   -------------------------------------------------------------------------- */
+.city {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--sky);
+  background-image: var(--city);
+  background-size: cover;
+  background-position: center 70%;
+  filter: brightness(var(--city-brightness)) saturate(var(--city-saturate)) hue-rotate(var(--city-hue));
+  transition: filter 2.4s ease;
+}
+.city::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 24, 43, 0.92) 0%, rgba(13, 24, 43, 0.7) 45%, rgba(13, 24, 43, 0.55) 100%);
+}
+html[data-theme='light'] .city::after {
+  background: linear-gradient(180deg, rgba(231, 241, 251, 0.95) 0%, rgba(231, 241, 251, 0.78) 45%, rgba(231, 241, 251, 0.55) 100%);
+}
+.is-title .city::after {
+  background: linear-gradient(180deg, rgba(13, 24, 43, 0.88) 0%, rgba(13, 24, 43, 0.35) 70%, rgba(13, 24, 43, 0.1) 100%);
+}
+html[data-theme='light'] .is-title .city::after {
+  background: linear-gradient(180deg, rgba(231, 241, 251, 0.95) 0%, rgba(231, 241, 251, 0.45) 70%, rgba(231, 241, 251, 0.1) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Estrutura
+   -------------------------------------------------------------------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem clamp(0.75rem, 3vw, 1.5rem);
+  padding-top: max(0.6rem, env(safe-area-inset-top));
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.is-title .topbar { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+.wordmark {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-md);
+  text-decoration: none;
+  white-space: nowrap;
+  margin-right: auto;
+}
+.wordmark span { color: var(--lamp); }
+
+.layout {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.9rem, 3vw, 1.5rem) 5rem;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+.layout.has-panel { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+
+.stage { min-width: 0; max-width: var(--read); }
+.stage.wide { max-width: none; }
+
+@media (max-width: 980px) {
+  .layout.has-panel { grid-template-columns: minmax(0, 1fr); }
+  .stage { max-width: none; }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .city { transition: none; }
+}
