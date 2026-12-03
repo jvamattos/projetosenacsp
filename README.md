@@ -101,6 +101,7 @@ CSS3	Estilização e identidade visual
 JavaScript	Lógica de programação e interatividade
 GitHub	Armazenamento e gerenciamento do código
 GitHub Pages	Hospedagem e publicação do site
+
 👥 8. Integrantes do grupo
 
 Projeto desenvolvido em equipe por alunos do Senac São Paulo.
@@ -109,6 +110,7 @@ José Vitor
 Marvin
 Isabelly
 Isaac
+
 🌎 9. Acesse o projeto
 
 Você pode conhecer e experimentar a plataforma através do link:
