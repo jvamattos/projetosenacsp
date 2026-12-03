@@ -21,6 +21,7 @@ O planejamento financeiro e profissional.
 O impacto da Inteligência Artificial nas profissões.
 A automação e as transformações tecnológicas.
 A importância da adaptação e do aprendizado contínuo.
+
 💡 2. Qual é a ideia central?
 
 O mercado de trabalho está em constante transformação. Novas tecnologias, especialmente a Inteligência Artificial, estão modificando profissões, criando oportunidades e trazendo novos desafios.
@@ -46,6 +47,7 @@ Tomada de decisões: enfrenta situações e oportunidades que exigem escolhas ao
 Acontecimentos inesperados: encontra desafios como crises financeiras, mudanças nas empresas, oportunidades e avanços tecnológicos.
 Evolução profissional: acompanha as mudanças nos indicadores de sua trajetória.
 Resultado final: visualiza os resultados alcançados e as consequências das decisões tomadas durante a simulação.
+
 🧩 4. Principais funcionalidades
 
 A plataforma apresenta diferentes funcionalidades que tornam a experiência dinâmica e interativa.
