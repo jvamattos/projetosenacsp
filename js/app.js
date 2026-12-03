@@ -87,6 +87,7 @@
       }
     }
     if (opts.rolar === 'topo') window.scrollTo(0, 0);
+    marcarRolagem();
   }
 
   function irPara(rota) {
@@ -224,6 +225,11 @@
       if (app.rota === 'jogo' && dx > 90 && Math.abs(dy) < 40) voltar();
     }, { passive: true });
   })();
+
+  /* A barra do topo é transparente na abertura, mas ganha fundo quando a página rola,
+     para o título não passar por baixo do texto da barra. */
+  function marcarRolagem() { document.body.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', marcarRolagem, { passive: true });
 
   try {
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { if (app.cfg.tema === 'sistema') aplicarConfig(); });
